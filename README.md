@@ -42,93 +42,130 @@ npm install
 
 Create a .env file in the root directory:
 
-env
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`  PORT=3000  NODE_ENV=development  DB_PATH=./database.sqlite  `
+```env
+PORT=3000
+NODE_ENV=development
+DB_PATH=./database.sqlite
+```
 
 ### 3\. Run the Application
 
-bash
+```bash
+# Development mode (auto-restart on changes)
+npm run dev
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`  # Development mode (auto-restart on changes)  npm run dev  # Production mode  npm start  # Run tests  npm test  `
+# Production mode
+npm start
+
+# Run tests
+npm test
+```
 
 ### 4\. Verify Setup
 
-bash
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`  curl http://localhost:3000/health  `
+```bash
+curl http://localhost:3000/health
+```
 
 Response:
 
-json
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`  {"status":"OK","message":"Task Management API is running"}  `
+```json
+{ "status": "OK", "message": "Task Management API is running" }
+```
 
 ## 📚 API Endpoints
 
 ### Employees
 
-Method Endpoint DescriptionGET /employees Get all employees
-
-POST /employees Create a new employee
-
-GET /employees/:id Get specific employee
+| Method |    Endpoint    |           Description |
+| :----- | :------------: | --------------------: |
+| GET    |   /employees   |     Get all employees |
+| POST   |   /employees   | Create a new employee |
+| GET    | /employees/:id | Get specific employee |
 
 ### Tasks
 
-Method Endpoint Description
-
-GET /tasks Get all tasks (with filtering)
-
-POST /tasks Create a new task
-
-GET /tasks/:id Get specific task
-
-PUT /tasks/:id Update a task
-
-DELETE /tasks/:id Delete a task
+| Method |  Endpoint  |                    Description |
+| :----- | :--------: | -----------------------------: |
+| GET    |   /tasks   | Get all tasks (with filtering) |
+| POST   |   /tasks   |              Create a new task |
+| GET    | /tasks/:id |              Get specific task |
+| PUT    | /tasks/:id |                  Update a task |
+| DELETE | /tasks/:id |                  Delete a task |
 
 ## 🔍 Usage Examples
 
 ### Create an Employee
 
-bash
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`  curl -X POST http://localhost:3000/employees \    -H "Content-Type: application/json" \    -d '{      "name": "John Doe",      "role": "Software Developer",      "email": "john.doe@company.com"    }'  `
+```bash
+curl -X POST http://localhost:3000/employees \
+    -H "Content-Type: application/json" \
+    -d '{
+        "name": "John Doe",
+        "role": "Software Developer",
+        "email": "john.doe@company.com"
+    }'
+```
 
 ### Create a Task
 
-bash
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`  curl -X POST http://localhost:3000/tasks \    -H "Content-Type: application/json" \    -d '{      "title": "Build API Documentation",      "description": "Create comprehensive API docs",      "status": "In Progress",      "employeeId": "employee-uuid-here"    }'  `
+```bash
+curl -X POST http://localhost:3000/tasks \
+    -H "Content-Type: application/json" \
+    -d '{
+        "title": "Build API Documentation",
+        "description": "Create comprehensive API docs",
+        "status": "In Progress",
+        "employeeId": "employee-uuid-here"
+        }'
+```
 
 ### Filter Tasks
 
-bash
+```bash
+# Filter by status
+curl "http://localhost:3000/tasks?status=In Progress"
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`  # Filter by status  curl "http://localhost:3000/tasks?status=In Progress"  # Filter by employee  curl "http://localhost:3000/tasks?employeeId=uuid-here"  # Combined filter  curl "http://localhost:3000/tasks?status=Completed&employeeId=uuid-here"  `
+# Filter by employee
+curl "http://localhost:3000/tasks?employeeId=uuid-here"
+
+# Combined filter
+curl "http://localhost:3000/tasks?status=Completed&employeeId=uuid-here"
+```
 
 ## 🗃️ Data Models
 
 ### Employee
 
-javascript
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`  {    id: "UUID string",    name: "String (required)",    role: "String (required)",    email: "String (required, unique)",    created_at: "ISO timestamp"  }  `
+```javascript
+{
+    id: "UUID string",
+    name: "String (required)",
+    role: "String (required)",
+    email: "String (required, unique)",
+    created_at: "ISO timestamp"  }
+```
 
 ### Task
 
-javascript
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`  {    id: "UUID string",    title: "String (required)",    description: "String",    status: "String (Pending|In Progress|Completed|On Hold)",    employee_id: "UUID (foreign key)",    created_at: "ISO timestamp",    updated_at: "ISO timestamp"  }  `
+```javascript
+{
+    id: "UUID string",
+    title: "String (required)",
+    description: "String",
+    status: "String (Pending|In Progress|Completed|On Hold)",
+    employee_id: "UUID (foreign key)",
+    created_at: "ISO timestamp",
+    updated_at: "ISO timestamp"  }
+```
 
 ## 🧪 Testing
 
 Run the test suite:
 
-bash
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`  npm test  `
+```bash
+npm test
+```
 
 Test coverage includes:
 
@@ -140,9 +177,23 @@ Test coverage includes:
 
 ## 📁 Project Structure
 
-text
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`  task-management-api/  ├── config/  │   └── database.js          # Database configuration  ├── models/  │   ├── Employee.js          # Employee data model  │   └── Task.js              # Task data model  ├── routes/  │   ├── employees.js         # Employee routes  │   └── tasks.js             # Task routes  ├── tests/  │   └── api.test.js          # API test suite  ├── server.js                # Main application file  ├── package.json             # Dependencies and scripts  ├── .env                     # Environment variables  └── README.md               # This file  `
+```text
+task-management-api/
+├── config/
+│   └── database.js          # Database configuration
+├── models/
+│   ├── Employee.js          # Employee data model
+│   └── Task.js              # Task data model
+├── routes/
+│   ├── employees.js         # Employee routes
+│   └── tasks.js             # Task routes
+├── tests/
+│   └── api.test.js          # API test suite
+├── server.js                # Main application file
+├── package.json             # Dependencies and scripts
+├── .env                     # Environment variables
+└── README.md               # This file
+```
 
 ## 🔒 Validation Rules
 
